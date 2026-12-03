@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+        }
+
+        #msg {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <input type="text" id="name"
+        placeholder="Enter Name">
+
+        <input type="text" id="email"
+        placeholder="Enter Email">
+
+        <input type="password" id="password"
+        placeholder="Enter Password">
+
+        <input type="password" id="confirm"
+        placeholder="Confirm Password">
+
+        <p id="msg"></p>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+</div>
+
+<script>
+
+function validateForm() {
+
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+    var confirm = document.getElementById("confirm").value;
+
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (name == "") {
+        document.getElementById("msg").innerHTML =
+        "Please enter your name";
+        return false;
+    }
+
+    if (!emailPattern.test(email)) {
+        document.getElementById("msg").innerHTML =
+        "Please enter a valid email";
+        return false;
+    }
+
+    if (password.length < 6) {
+        document.getElementById("msg").innerHTML =
+        "Password must contain at least 6 characters";
+        return false;
+    }
+
+    if (password != confirm) {
+        document.getElementById("msg").innerHTML =
+        "Passwords do not match";
+        return false;
+    }
+
+    alert("Form Submitted Successfully!");
+    return false;
+}
+
+</script>
+
+</body>
+</html>
