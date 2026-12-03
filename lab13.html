@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background-color: #f2f6fc;
+        }
+
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #0d6efd;
+            color: white;
+        }
+    </style>
+</head>
+
+<body ng-app="myApp">
+
+    <div ng-controller="myCtrl">
+        <h2>Student Information</h2>
+
+        <table>
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Marks</th>
+            </tr>
+
+            <tr ng-repeat="student in students">
+                <td>{{student.roll}}</td>
+                <td>{{student.name}}</td>
+                <td>{{student.subject}}</td>
+                <td>{{student.marks}}</td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        var app = angular.module("myApp", []);
+
+        app.controller("myCtrl", function($scope) {
+            $scope.students = [
+                {roll: 1, name: "Amit", subject: "HTML", marks: 85},
+                {roll: 2, name: "Priya", subject: "CSS", marks: 90},
+                {roll: 3, name: "Rahul", subject: "JavaScript", marks: 88},
+                {roll: 4, name: "Sneha", subject: "AngularJS", marks: 92}
+            ];
+        });
+    </script>
+
+</body>
+</html>

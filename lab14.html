@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AngularJS Expressions</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background-color: #f2f6fc;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border: 1px solid gray;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: blue;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body ng-app="myApp">
+
+    <div class="container" ng-controller="myCtrl">
+
+        <h2>AngularJS Expressions</h2>
+
+        <h3>1. Object Expression</h3>
+        <p>Name: {{student.name}}</p>
+        <p>Course: {{student.course}}</p>
+        <p>Age: {{student.age}}</p>
+
+        <h3>2. Array Expression</h3>
+        <p>First Subject: {{subjects[0]}}</p>
+        <p>Second Subject: {{subjects[1]}}</p>
+        <p>Third Subject: {{subjects[2]}}</p>
+
+        <h3>3. Mathematical Calculations</h3>
+        <p>Addition: {{num1 + num2}}</p>
+        <p>Subtraction: {{num1 - num2}}</p>
+        <p>Multiplication: {{num1 * num2}}</p>
+        <p>Division: {{num1 / num2}}</p>
+
+    </div>
+
+    <script>
+        var app = angular.module("myApp", []);
+
+        app.controller("myCtrl", function($scope) {
+
+            $scope.student = {
+                name: "Rahul",
+                course: "Computer Science",
+                age: 20
+            };
+
+            $scope.subjects = [
+                "HTML",
+                "CSS",
+                "JavaScript"
+            ];
+
+            $scope.num1 = 20;
+            $scope.num2 = 10;
+
+        });
+    </script>
+
+</body>
+</html>

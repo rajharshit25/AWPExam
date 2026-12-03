@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Example</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: lightblue;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>AJAX - Fetch Remote Data</h2>
+
+    <button onclick="loadData()">Load Data</button>
+
+    <div id="result">
+        Data will appear here.
+    </div>
+
+    <script>
+
+        function loadData() {
+
+            var xhr = new XMLHttpRequest();
+
+            xhr.open(
+                "GET",
+                "https://jsonplaceholder.typicode.com/posts/1",
+                true
+            );
+
+            xhr.onload = function() {
+
+                if (xhr.status == 200) {
+
+                    var data = JSON.parse(xhr.responseText);
+
+                    document.getElementById("result").innerHTML =
+                        "<h3>" + data.title + "</h3>" +
+                        "<p>" + data.body + "</p>";
+
+                } else {
+                    document.getElementById("result").innerHTML =
+                        "Error loading data";
+                }
+            };
+
+            xhr.onerror = function() {
+                document.getElementById("result").innerHTML =
+                    "Network Error";
+            };
+
+            xhr.send();
+        }
+
+    </script>
+
+</body>
+</html>
